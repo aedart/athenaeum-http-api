@@ -16,6 +16,12 @@ use Illuminate\Http\Request;
 /**
  * Base Relation Reference
  *
+ * @template M of Model
+ * @template C of Collection<array-key, M>
+ * @template R of Request
+ *
+ * @implements RelationReference<M, C, R>
+ *
  * @see RelationReference
  *
  * @author Alin Eugen Deac <aedart@gmail.com>
@@ -265,7 +271,7 @@ abstract class BaseRelationReference implements RelationReference
     /**
      * Formats a multiple related model as this reference's value
      *
-     * @param  Collection<Model>  $related
+     * @param  Collection<array-key, Model>  $related
      * @param  static  $relationReference
      *
      * @return array List of reference values, one for each related model
@@ -354,7 +360,7 @@ abstract class BaseRelationReference implements RelationReference
      * @param  Model  $parent
      * @param  string  $relation Name of relation to load
      *
-     * @return Model|\Illuminate\Database\Eloquent\Collection<Model>|null
+     * @return Model|Collection<array-key, Model>|null
      */
     protected function loadNestedRelation(Model $parent, string $relation)
     {
